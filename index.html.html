@@ -1,0 +1,175 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Memories of 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Cinzel&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #333;
+            --bg-color: #f8f8f4; /* Paper-like off-white */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden;
+        }
+
+        /* Floating Container for Hearts & Flowers */
+        #floating-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* The Main Box (Calligraphy Card) */
+        .card-container {
+            background: white;
+            padding: 60px 80px;
+            border: 2px solid var(--primary-color);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin: 0 0 30px 0;
+        }
+
+        .view-btn {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            padding: 12px 35px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .view-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Video Overlay Section */
+        .video-wrapper {
+            display: none; /* Initially hidden */
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            z-index: 20;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        /* Iframe for Google Drive Preview */
+        iframe {
+            width: 80%;
+            height: 70vh;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-radius: 5px;
+        }
+
+        /* Animation for Floating Elements */
+        .floater {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-audio" loop>
+        <source src="https://drive.google.com/uc?export=download&id=1RD69obna91_yVp6IKa6d9OMZ0Obkely3" type="audio/mpeg">
+    </audio>
+
+    <div id="floating-container"></div>
+
+    <div class="card-container" id="main-card">
+        <h1>Memories of 2025</h1>
+        <button class="view-btn" id="view-button">VIEW MEMORIES</button>
+    </div>
+
+    <div class="video-wrapper" id="video-section">
+        <iframe 
+            src="https://drive.google.com/file/d/10GkpLKCsTh07E1ESHhlq1L_0DOwqTp4L/preview" 
+            allow="autoplay">
+        </iframe>
+    </div>
+
+    <script>
+        // 1. Logic for Floating hearts/flowers
+        const container = document.getElementById('floating-container');
+        const icons = ['❤️', '🌸', '🌹', '✨', '💐'];
+
+        function createFloater() {
+            const el = document.createElement('div');
+            el.className = 'floater';
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            const duration = Math.random() * 5 + 7;
+            el.style.animationDuration = duration + 's';
+            container.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000);
+        }
+        setInterval(createFloater, 450);
+
+        // 2. Button Interaction Logic
+        const btn = document.getElementById('view-button');
+        const audio = document.getElementById('bg-audio');
+        const card = document.getElementById('main-card');
+        const videoWrapper = document.getElementById('video-section');
+
+        btn.addEventListener('click', () => {
+            // Start the background music
+            audio.volume = 0.3;
+            audio.play().catch(e => console.log("Audio waiting for interaction"));
+
+            // Animate card away
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.9)';
+
+            setTimeout(() => {
+                card.style.display = 'none';
+                videoWrapper.style.display = 'flex';
+                // Fade in the video
+                setTimeout(() => {
+                    videoWrapper.style.opacity = '1';
+                }, 50);
+            }, 800);
+        });
+    </script>
+</body>
+</html></pre>
+        </body>
+    </html>
